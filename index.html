@@ -376,6 +376,7 @@
   .hero-split figcaption { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-soft); margin-top:6px; }
   .hero-split-text { flex:1; min-width:0; }
   .hero-split-text p { font-size:14px; color:var(--ink-soft); margin-bottom:22px; }
+  .ee-split figure { flex-basis:34%; }
   .key-stats { display:grid; grid-template-columns:1fr 1fr; gap:18px 20px; border-top:1.5px solid var(--ink); padding-top:18px; margin-bottom:24px; }
   .key-stats .k { display:block; font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:700; color:var(--ink); }
   .key-stats .l { display:block; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); margin-top:2px; }
@@ -439,11 +440,26 @@
 <!-- ================= RSX ================= -->
 <section class="project" id="rsx">
   <div class="eyebrow">RSX · University of Toronto</div>
-  <h2>Rover End Effector</h2>
-  <div class="meta">Mechanical Arm Lead · Sept 2025 – Present</div>
+  <h2>Rover Arm &amp; End Effector</h2>
+  <div class="meta">Mechanical Arm Lead · Sept 2025 – Present · University Rover Challenge</div>
 
-  <div class="hero-render"><span>HERO IMAGE — pending CAD recovery</span></div>
-  <div class="block-label">Role & Contributions</div>
+  <div class="hero-split">
+    <figure>
+      <img src="rsx/img/arm-hero.jpg" alt="CAD render of the RSX rover arm with its end-effector differential and gripper">
+      <figcaption>The current RSX rover arm: shoulder, elbow and a bevel-gear differential wrist driving the gripper.</figcaption>
+    </figure>
+    <div class="hero-split-text">
+      <p>RSX builds a Mars-style rover for the University Rover Challenge in the Utah desert. The arm has to grab tools, turn valves, flip switches and type on a keyboard. I lead the 10-member mechanical arm subteam, which is now redesigning the arm for the 2027–28 rover.</p>
+      <div class="key-stats">
+        <div><span class="k">15th / 116</span><span class="l">URC 2026 placement</span></div>
+        <div><span class="k">1st</span><span class="l">Among Canadian teams</span></div>
+        <div><span class="k">10</span><span class="l">Members on arm subteam</span></div>
+        <div><span class="k">−0.5 kg</span><span class="l">Off the end of the arm</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block-label">Role &amp; Contributions</div>
   <ul style="font-size:13.5px; color:var(--ink-soft); margin:0 0 6px 18px; line-height:1.6;">
     <li>Lead a 10-member subteam redesigning the rover arm's end-effector differential (wrist pitch and roll through a single joint) for URC 2027.</li>
     <li>Downsized the differential's bevel gears from 10 cm to 2.5 cm in diameter and the gripper envelope by 60%, enabling finer joint control and precise grasping of fuel hoses and drawer handles.</li>
@@ -461,8 +477,49 @@
     <tr><td>Servicing interfaces</td><td>Panel latches, ¼-turn valves, switches</td></tr>
   </table>
 
+  <div class="block-label">2027–28 Arm Redesign</div>
+  <p style="font-size:13.5px; color:var(--ink-soft); margin-bottom:6px;">The new arm moves the same way as the current one. What changes is how it gets there: three projects aim to make it lighter, stiffer and less front-heavy.</p>
+
+  <div class="block-label" style="margin-top:26px; color:var(--ink);">01 · Belt Drive System</div>
+  <p style="font-size:13.5px; color:var(--ink-soft); margin-bottom:12px;">Four belts move the motors back toward the base. Two replace the elbow motors and two replace the wrist-differential (bevel) motors. Less motor mass far out on the arm means less torque at every joint upstream, which allows smaller motors and gearboxes and a lighter arm overall.</p>
+  <img class="fit-img" src="rsx/img/motor-placement.jpg" alt="Schematic comparing original and new motor placements with belt routing" loading="lazy">
+  <div class="photo-caption" style="margin-top:6px;">Motor placement study: original motor positions (orange), relocated motors (red) and belt runs (blue).</div>
+  <div class="lab-block" style="margin-top:-18px;">
+    <div class="lab-row"><div class="lab-label">Heat</div><div class="lab-text">Long belts are prone to shrinkage in the Utah heat, and belt friction heats nearby 3D-printed parts. The design has to allow for both.</div></div>
+    <div class="lab-row"><div class="lab-label">Slip</div><div class="lab-text">Slip from overload or desert dust costs positioning accuracy, so the belts are enclosed in housings.</div></div>
+    <div class="lab-row"><div class="lab-label">Ratios</div><div class="lab-text">Belt pulley reductions are folded into each joint's overall gear ratio.</div></div>
+  </div>
+
+  <div class="block-label" style="margin-top:40px; color:var(--ink);">02 · Compact End Effector</div>
+  <div class="hero-split ee-split">
+    <div class="hero-split-text">
+      <p style="font-size:13.5px; margin-bottom:14px;">The current end effector is wide and front-heavy for two reasons:</p>
+      <ul style="font-size:13.5px; color:var(--ink-soft); margin:0 0 14px 18px; line-height:1.6;">
+        <li>The rack-and-pinion gripper is simple and robust, but its rails and rack have to be as long as the jaw travel.</li>
+        <li>The motor and gearbox sit at the wrist differential, adding load to every joint behind them.</li>
+      </ul>
+      <p style="font-size:13.5px; margin-bottom:14px;">The redesign explores more space-efficient gripper mechanisms and a slimmer differential housing with fewer bearings, while keeping the deformable gripper fingers. Subteam MATLAB linkage simulations showed why this matters most: the gripper accounts for about <strong>83% of shoulder torque</strong> and <strong>94% of elbow torque</strong>.</p>
+    </div>
+    <figure>
+      <img src="rsx/img/end-effector.jpg" alt="Close-up render of the bevel-gear wrist differential and gripper" loading="lazy">
+      <figcaption>Current end effector: bevel-gear differential (wrist pitch and roll) and rack-and-pinion gripper.</figcaption>
+    </figure>
+  </div>
+
+  <div class="block-label" style="margin-top:40px; color:var(--ink);">03 · Linkage Redesign</div>
+  <div class="hero-split" style="align-items:flex-start;">
+    <figure>
+      <img src="rsx/img/arm-layout.jpg" alt="Rover arm schematic with 450 mm lower link and 350 mm upper link" loading="lazy">
+      <figcaption>Current link layout: 450 mm lower link, 350 mm upper link, and a pitch-and-yaw differential at the end effector.</figcaption>
+    </figure>
+    <div class="hero-split-text">
+      <p style="font-size:13.5px; margin-bottom:12px;"><strong style="color:var(--ink);">Length proportions:</strong> the original link lengths were never derived. For a 0.8–1 m reach target, the question is the best lower-to-upper ratio (1.5×, 2×, 2.5×) for dexterity and weight distribution. Sims showed that each extra 10 mm of reach costs about 0.4 N·m at the shoulder whichever link grows, but lengthening the lower link leaves the elbow torque unchanged.</p>
+      <p style="font-size:13.5px; margin-bottom:0;"><strong style="color:var(--ink);">Link geometry:</strong> the links are hollow carbon-fibre sections, which already put material far from the bending axis. The lower link is four CF tubes bracketed together. Because I scales with h³, one larger section should be stiffer, and that is being checked in FEA alongside continuous, one-piece link transitions.</p>
+    </div>
+  </div>
+
   <div class="block-label">Status</div>
-  <p class="status-note">Section in progress — CAD files and test data being recovered. Check back soon for design iteration and testing content.</p>
+  <p class="status-note">The 2027–28 arm is in design for Winter 2027. Next: finalize motor and belt layout, choose the gripper mechanism, and run FEA on the link sections.</p>
 </section>
 
 <!-- ================= DRS ================= -->
