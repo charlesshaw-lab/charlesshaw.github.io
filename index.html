@@ -356,6 +356,16 @@
   .drawing-grid figcaption { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-soft); margin-top:6px; }
   .drawing-grid figcaption a { color:var(--accent); }
 
+  /* Side-by-side images scaled to equal height, no letterboxing (set --ar = width/height) */
+  .fit-row { display:flex; gap:16px; margin-top:8px; align-items:flex-start; }
+  .fit-row figure { margin:0; flex:var(--ar) 1 0; min-width:0; }
+  .fit-row img { width:100%; height:auto; display:block; border:1px solid var(--line); background:#fff; }
+  .fit-row figcaption { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-soft); margin-top:6px; }
+  .fit-img { width:100%; height:auto; display:block; border:1px solid var(--line); background:#fff; }
+  .plot-row { display:flex; gap:28px; align-items:center; margin-top:8px; }
+  .plot-row figure { margin:0; flex:1.35 1 0; min-width:0; }
+  .plot-row .spec-table { flex:1 1 0; }
+
   /* ===== FOOTER ===== */
   footer {
     max-width: 900px;
@@ -380,6 +390,8 @@
     .drawing-grid { grid-template-columns: 1fr; }
     .photo-grid-2 { grid-template-columns: 1fr; }
     .rom-grid { grid-template-columns: repeat(2, 1fr); }
+    .fit-row, .plot-row { flex-direction:column; }
+    .fit-row figure, .plot-row figure, .plot-row .spec-table { flex:none; width:100%; }
   }
 </style>
 </head>
@@ -441,7 +453,7 @@
   <h2>Drag Reduction System — Formula SAE Rear Wing</h2>
   <div class="meta">Team Lead · Team of 5 · Sept – Dec 2026 · CATIA (3DEXPERIENCE), Python</div>
 
-  <img class="hero-img" src="drs/img/hero.jpg" alt="CATIA render of the UTFR rear wing with the DRS linkage mounted on the endplate">
+  <img class="fit-img" src="drs/img/hero.jpg" alt="CATIA render of the UTFR rear wing with the DRS linkage mounted on the endplate">
   <div class="photo-caption" style="margin-top:6px;">Proposed DRS on the University of Toronto Formula Racing (UTFR) rear wing. The linkage sits on the endplate, out of the main airflow.</div>
 
   <div class="doc-links">
@@ -462,25 +474,26 @@
   </table>
 
   <div class="block-label">Benchmark vs. Redesign</div>
-  <div class="photo-grid-2">
-    <figure><img src="drs/img/benchmark.jpg" alt="AFR benchmark DRS linkage diagram" loading="lazy" style="object-fit:contain; background:#fff;"><figcaption>AFR benchmark: centre-span linkage with a linear actuator (21.5° / 29° flap rotation).</figcaption></figure>
-    <figure><img src="drs/img/linkage.jpg" alt="Proposed rack-and-pinion DRS linkage diagram" loading="lazy" style="object-fit:contain; background:#fff;"><figcaption>Redesign: a motor-driven pinion moves one rack that drives both flap rockers through two connecting rods.</figcaption></figure>
+  <div class="fit-row">
+    <figure style="--ar:1.609"><img src="drs/img/benchmark.jpg" alt="AFR benchmark DRS linkage diagram" loading="lazy"><figcaption>AFR benchmark: centre-span linkage with a linear actuator (21.5° / 29° flap rotation).</figcaption></figure>
+    <figure style="--ar:0.838"><img src="drs/img/linkage.jpg" alt="Proposed rack-and-pinion DRS linkage diagram" loading="lazy"><figcaption>Redesign: a motor-driven pinion moves one rack that drives both flap rockers through two connecting rods.</figcaption></figure>
   </div>
 
   <div class="block-label">Design &amp; Iteration</div>
   <p style="font-size:13.5px; color:var(--ink-soft); margin-bottom:14px;">The mechanism is a 7-link planar linkage. The endplate is ground, each flap is fixed to a rocker, and a rack-and-pinion drives both rockers. Grübler–Kutzbach gives a mobility of 1, so the pinion angle alone sets both flap positions.</p>
   <p style="font-size:13.5px; color:var(--ink-soft); margin-bottom:14px;">Vector-loop position analysis showed that the first-pass geometry did not work. The lower flap reached 45° at 31.96 mm of rack travel, but the upper flap reached 63° at 24.16 mm, and a single rack cannot stop at both. We wrote a Python optimizer that swept rack stroke, rack length and rack angle, solved the remaining link lengths from the loop equations, rejected infeasible geometries, and kept the candidate with the highest minimum transmission angle.</p>
-  <img class="photo-wide" src="drs/img/optimization.png" alt="Flap rotation vs rack displacement for original and optimized linkages" loading="lazy" style="aspect-ratio:auto; max-width:520px; margin:8px auto 0;">
-  <div class="photo-caption" style="margin-top:6px; text-align:center;">Dashed: the original geometry, where the flaps overshoot each other. Solid: the optimized geometry, where both flaps hit 45° and 63° at a common 31 mm stroke.</div>
-  <table class="spec-table">
-    <tr><th>Link</th><th>Initial → Optimized</th></tr>
-    <tr><td>r₂ (lower rocker)</td><td>39.62 → 38.48 mm</td></tr>
-    <tr><td>r₃ (lower connecting rod)</td><td>32.62 → 32.10 mm</td></tr>
-    <tr><td>r₄ (rack)</td><td>62.92 → 73.75 mm</td></tr>
-    <tr><td>r₅ (upper connecting rod)</td><td>51.27 → 40.49 mm</td></tr>
-    <tr><td>r₆ (upper rocker)</td><td>27.96 → 34.67 mm</td></tr>
-    <tr><td>β (rack angle)</td><td>59° → 65°</td></tr>
-  </table>
+  <div class="plot-row">
+    <figure><img class="fit-img" src="drs/img/optimization.png" alt="Flap rotation vs rack displacement for original and optimized linkages" loading="lazy"><figcaption class="photo-caption" style="margin:6px 0 0;">Dashed: original geometry, where the flaps overshoot each other. Solid: optimized, with both flaps at 45° and 63° at a common 31 mm stroke.</figcaption></figure>
+    <table class="spec-table">
+      <tr><th>Link</th><th>Initial → Optimized</th></tr>
+      <tr><td>r₂ (lower rocker)</td><td>39.62 → 38.48 mm</td></tr>
+      <tr><td>r₃ (lower conn. rod)</td><td>32.62 → 32.10 mm</td></tr>
+      <tr><td>r₄ (rack)</td><td>62.92 → 73.75 mm</td></tr>
+      <tr><td>r₅ (upper conn. rod)</td><td>51.27 → 40.49 mm</td></tr>
+      <tr><td>r₆ (upper rocker)</td><td>27.96 → 34.67 mm</td></tr>
+      <tr><td>β (rack angle)</td><td>59° → 65°</td></tr>
+    </table>
+  </div>
 
   <div class="block-label">Analysis &amp; Validation</div>
   <div class="lab-block">
@@ -489,13 +502,13 @@
     <div class="lab-row"><div class="lab-label">Loads</div><div class="lab-text">CFD lift and drag coefficients at 30 m/s gave a 398.8 N resultant wing force and a 10 N·m moment per flap. Free-body analysis gave a peak rack force of 811 N.</div></div>
     <div class="lab-row"><div class="lab-label">Actuator</div><div class="lab-text">A 10 mm pinion needs 8.11 N·m at 148 RPM (125.7 W). We selected a CubeMars AK10-9 geared BLDC motor, rated 18 N·m (about 2.2× margin).</div></div>
   </div>
-  <img class="photo-wide" src="drs/img/fbd.jpg" alt="Free-body diagrams of the lower rocker, upper rocker and rack" loading="lazy" style="margin-top:16px; aspect-ratio:auto; max-width:640px; margin-left:auto; margin-right:auto;">
-  <div class="photo-caption" style="margin-top:6px; text-align:center;">Free-body diagrams for the two flap rockers and the rack, used to size the actuator.</div>
+  <img class="fit-img" src="drs/img/fbd.jpg" alt="Free-body diagrams of the lower rocker, upper rocker and rack" loading="lazy" style="margin-top:16px;">
+  <div class="photo-caption" style="margin-top:6px;">Free-body diagrams for the two flap rockers and the rack, used to size the actuator.</div>
 
   <div class="block-label">Final Design</div>
-  <div class="photo-grid-2">
-    <figure><img src="drs/img/closeup.jpg" alt="Close-up CATIA render of the rack-and-pinion linkage on the flaps" loading="lazy"><figcaption>Close-up: rack (blue), pinion and both rocker/connecting-rod pairs (green).</figcaption></figure>
-    <figure><img src="drs/img/side.jpg" alt="Side view of the linkage on the wing endplate" loading="lazy" style="object-fit:contain; background:#fff;"><figcaption>Side view: the whole linkage fits inside the endplate profile.</figcaption></figure>
+  <div class="fit-row">
+    <figure style="--ar:0.995"><img src="drs/img/closeup.jpg" alt="Close-up CATIA render of the rack-and-pinion linkage on the flaps" loading="lazy"><figcaption>Close-up: rack (blue), pinion and both rocker/connecting-rod pairs (green).</figcaption></figure>
+    <figure style="--ar:1.019"><img src="drs/img/side.jpg" alt="Side view of the linkage on the wing endplate" loading="lazy"><figcaption>Side view: the whole linkage fits inside the endplate profile.</figcaption></figure>
   </div>
 
   <div class="block-label">Results vs. Benchmark</div>
@@ -509,9 +522,9 @@
   </table>
 
   <div class="block-label">CFD Context</div>
-  <div class="photo-grid-2">
-    <figure><img src="drs/img/cfd-high-downforce.jpg" alt="CFD mean velocity, high downforce setup" loading="lazy" style="aspect-ratio:16/9; object-fit:contain; background:#fff;"><figcaption>High-downforce setup (DRS closed).</figcaption></figure>
-    <figure><img src="drs/img/cfd-low-drag.jpg" alt="CFD mean velocity, low drag setup" loading="lazy" style="aspect-ratio:16/9; object-fit:contain; background:#fff;"><figcaption>Low-drag setup (DRS open). Rear-wing drag coefficient drops about 49%.</figcaption></figure>
+  <div class="fit-row">
+    <figure style="--ar:1.776"><img src="drs/img/cfd-high-downforce.jpg" alt="CFD mean velocity, high downforce setup" loading="lazy"><figcaption>High-downforce setup (DRS closed).</figcaption></figure>
+    <figure style="--ar:1.776"><img src="drs/img/cfd-low-drag.jpg" alt="CFD mean velocity, low drag setup" loading="lazy"><figcaption>Low-drag setup (DRS open). Rear-wing drag coefficient drops about 49%.</figcaption></figure>
   </div>
 
   <div class="block-label">Outcome</div>
