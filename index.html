@@ -389,6 +389,7 @@
   <div class="name">Charles Shaw</div>
   <ul>
     <li><a href="#rsx">RSX</a></li>
+    <li><a href="#drs">DRS</a></li>
     <li><a href="#camera-arm">Camera Arm</a></li>
     <li><a href="#knee-brace">Knee Brace</a></li>
   </ul>
@@ -432,6 +433,90 @@
 
   <div class="block-label">Status</div>
   <p class="status-note">Section in progress — CAD files and test data being recovered. Check back soon for design iteration and testing content.</p>
+</section>
+
+<!-- ================= DRS ================= -->
+<section class="project" id="drs">
+  <div class="eyebrow">MIE301 · Kinematics &amp; Dynamics of Machines · University of Toronto</div>
+  <h2>Drag Reduction System — Formula SAE Rear Wing</h2>
+  <div class="meta">Team Lead · Team of 5 · Sept – Dec 2026 · CATIA (3DEXPERIENCE), Python</div>
+
+  <img class="hero-img" src="drs/img/hero.jpg" alt="CATIA render of the UTFR rear wing with the DRS linkage mounted on the endplate">
+  <div class="photo-caption" style="margin-top:6px;">Proposed DRS on the University of Toronto Formula Racing (UTFR) rear wing. The linkage sits on the endplate, out of the main airflow.</div>
+
+  <div class="doc-links">
+    <a class="primary" href="drs/MIE301-Final-Report.pdf" target="_blank">Final Report (PDF)</a>
+    <a href="drs/MIE301-Proposal-Report.pdf" target="_blank">Proposal Report (PDF)</a>
+  </div>
+
+  <p style="font-size:13.5px; color:var(--ink-soft); margin-bottom:6px;">A Drag Reduction System toggles a race car's rear-wing flaps between a steep angle of attack for cornering downforce and a near-flat angle for low drag on the straights. UTFR asked for a DRS on their rear wing. We used San Diego State's Aztec Formula Racing (AFR) mechanism as the benchmark. It could not be reused as-is: UTFR's flaps need about twice the rotation, AFR's linkage sits mid-span in the airflow, and AFR never reported how fast its flaps switch state.</p>
+
+  <div class="block-label">Design Requirements</div>
+  <div class="context-line">A transition under 0.25 s is recommended to avoid downforce and drag overshoot while the flaps move.</div>
+  <table class="spec-table">
+    <tr><th>Requirement</th><th>Target</th></tr>
+    <tr><td>Flap rotation, single actuator</td><td>Lower flap 45°, upper flap 63°, both from one input</td></tr>
+    <tr><td>Open/close transition time</td><td>&lt; 0.25 s</td></tr>
+    <tr><td>Minimum transmission angle</td><td>&gt; 40° throughout the stroke (no binding)</td></tr>
+    <tr><td>Packaging</td><td>Fits within the 540 × 650 × 14 mm endplate, out of the main airflow</td></tr>
+  </table>
+
+  <div class="block-label">Benchmark vs. Redesign</div>
+  <div class="photo-grid-2">
+    <figure><img src="drs/img/benchmark.jpg" alt="AFR benchmark DRS linkage diagram" loading="lazy" style="object-fit:contain; background:#fff;"><figcaption>AFR benchmark: centre-span linkage with a linear actuator (21.5° / 29° flap rotation).</figcaption></figure>
+    <figure><img src="drs/img/linkage.jpg" alt="Proposed rack-and-pinion DRS linkage diagram" loading="lazy" style="object-fit:contain; background:#fff;"><figcaption>Redesign: a motor-driven pinion moves one rack that drives both flap rockers through two connecting rods.</figcaption></figure>
+  </div>
+
+  <div class="block-label">Design &amp; Iteration</div>
+  <p style="font-size:13.5px; color:var(--ink-soft); margin-bottom:14px;">The mechanism is a 7-link planar linkage. The endplate is ground, each flap is fixed to a rocker, and a rack-and-pinion drives both rockers. Grübler–Kutzbach gives a mobility of 1, so the pinion angle alone sets both flap positions.</p>
+  <p style="font-size:13.5px; color:var(--ink-soft); margin-bottom:14px;">Vector-loop position analysis showed that the first-pass geometry did not work. The lower flap reached 45° at 31.96 mm of rack travel, but the upper flap reached 63° at 24.16 mm, and a single rack cannot stop at both. We wrote a Python optimizer that swept rack stroke, rack length and rack angle, solved the remaining link lengths from the loop equations, rejected infeasible geometries, and kept the candidate with the highest minimum transmission angle.</p>
+  <img class="photo-wide" src="drs/img/optimization.png" alt="Flap rotation vs rack displacement for original and optimized linkages" loading="lazy" style="aspect-ratio:auto; max-width:520px; margin:8px auto 0;">
+  <div class="photo-caption" style="margin-top:6px; text-align:center;">Dashed: the original geometry, where the flaps overshoot each other. Solid: the optimized geometry, where both flaps hit 45° and 63° at a common 31 mm stroke.</div>
+  <table class="spec-table">
+    <tr><th>Link</th><th>Initial → Optimized</th></tr>
+    <tr><td>r₂ (lower rocker)</td><td>39.62 → 38.48 mm</td></tr>
+    <tr><td>r₃ (lower connecting rod)</td><td>32.62 → 32.10 mm</td></tr>
+    <tr><td>r₄ (rack)</td><td>62.92 → 73.75 mm</td></tr>
+    <tr><td>r₅ (upper connecting rod)</td><td>51.27 → 40.49 mm</td></tr>
+    <tr><td>r₆ (upper rocker)</td><td>27.96 → 34.67 mm</td></tr>
+    <tr><td>β (rack angle)</td><td>59° → 65°</td></tr>
+  </table>
+
+  <div class="block-label">Analysis &amp; Validation</div>
+  <div class="lab-block">
+    <div class="lab-row"><div class="lab-label">Velocity</div><div class="lab-text">Differentiated the vector loops and evaluated 1,000 positions over the stroke. At a constant 155 mm/s rack speed, the 31 mm stroke takes 0.20 s, with peak flap speeds of 6.07 and 6.50 rad/s.</div></div>
+    <div class="lab-row"><div class="lab-label">Transmission</div><div class="lab-text">Minimum transmission angles of 41.32° (lower) and 41.39° (upper), so the linkage never approaches a binding position.</div></div>
+    <div class="lab-row"><div class="lab-label">Loads</div><div class="lab-text">CFD lift and drag coefficients at 30 m/s gave a 398.8 N resultant wing force and a 10 N·m moment per flap. Free-body analysis gave a peak rack force of 811 N.</div></div>
+    <div class="lab-row"><div class="lab-label">Actuator</div><div class="lab-text">A 10 mm pinion needs 8.11 N·m at 148 RPM (125.7 W). We selected a CubeMars AK10-9 geared BLDC motor, rated 18 N·m (about 2.2× margin).</div></div>
+  </div>
+  <img class="photo-wide" src="drs/img/fbd.jpg" alt="Free-body diagrams of the lower rocker, upper rocker and rack" loading="lazy" style="margin-top:16px; aspect-ratio:auto; max-width:640px; margin-left:auto; margin-right:auto;">
+  <div class="photo-caption" style="margin-top:6px; text-align:center;">Free-body diagrams for the two flap rockers and the rack, used to size the actuator.</div>
+
+  <div class="block-label">Final Design</div>
+  <div class="photo-grid-2">
+    <figure><img src="drs/img/closeup.jpg" alt="Close-up CATIA render of the rack-and-pinion linkage on the flaps" loading="lazy"><figcaption>Close-up: rack (blue), pinion and both rocker/connecting-rod pairs (green).</figcaption></figure>
+    <figure><img src="drs/img/side.jpg" alt="Side view of the linkage on the wing endplate" loading="lazy" style="object-fit:contain; background:#fff;"><figcaption>Side view: the whole linkage fits inside the endplate profile.</figcaption></figure>
+  </div>
+
+  <div class="block-label">Results vs. Benchmark</div>
+  <table class="spec-table">
+    <tr><th>Parameter</th><th>AFR benchmark</th><th>Proposed design</th></tr>
+    <tr><td>Flap rotation (lower / upper)</td><td>21.5° / 29°</td><td>45° / 63°</td></tr>
+    <tr><td>Transition time</td><td>Not reported</td><td>0.20 s (target &lt; 0.25 s)</td></tr>
+    <tr><td>Min. transmission angle</td><td>Not reported</td><td>41.3° (target &gt; 40°)</td></tr>
+    <tr><td>Mechanism location</td><td>Centre of wing span</td><td>Wing endplate</td></tr>
+    <tr><td>Actuator</td><td>Linear electric actuator</td><td>Motor-driven rack and pinion</td></tr>
+  </table>
+
+  <div class="block-label">CFD Context</div>
+  <div class="photo-grid-2">
+    <figure><img src="drs/img/cfd-high-downforce.jpg" alt="CFD mean velocity, high downforce setup" loading="lazy" style="aspect-ratio:16/9; object-fit:contain; background:#fff;"><figcaption>High-downforce setup (DRS closed).</figcaption></figure>
+    <figure><img src="drs/img/cfd-low-drag.jpg" alt="CFD mean velocity, low drag setup" loading="lazy" style="aspect-ratio:16/9; object-fit:contain; background:#fff;"><figcaption>Low-drag setup (DRS open). Rear-wing drag coefficient drops about 49%.</figcaption></figure>
+  </div>
+
+  <div class="block-label">Outcome</div>
+  <p style="font-size:13.5px; color:var(--ink-soft); margin-bottom:6px;">The design met all four requirements, and we recommended that UTFR take it into detailed design and prototyping.</p>
+  <p class="status-note">Kinematic design complete; not yet fabricated. Next: dynamic analysis with link inertia and motor acceleration, load cases that vary with flap angle (from CFD or wind tunnel data), link stress sizing, and packaging the motor into the endplate.</p>
 </section>
 
 <!-- ================= CAMERA ARM ================= -->
