@@ -370,6 +370,15 @@
   .drawing-feature img { width:100%; height:auto; display:block; border:1px solid var(--line); background:#fff; }
   .drawing-feature figcaption { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-soft); margin-top:6px; }
   .drawing-feature figcaption a { color:var(--accent); }
+  .hero-split { display:flex; gap:32px; align-items:center; margin-bottom:10px; }
+  .hero-split figure { margin:0; flex:0 0 44%; }
+  .hero-split figure img { width:100%; height:auto; display:block; border:1px solid var(--line); }
+  .hero-split figcaption { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-soft); margin-top:6px; }
+  .hero-split-text { flex:1; min-width:0; }
+  .hero-split-text p { font-size:14px; color:var(--ink-soft); margin-bottom:22px; }
+  .key-stats { display:grid; grid-template-columns:1fr 1fr; gap:18px 20px; border-top:1.5px solid var(--ink); padding-top:18px; margin-bottom:24px; }
+  .key-stats .k { display:block; font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:700; color:var(--ink); }
+  .key-stats .l { display:block; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); margin-top:2px; }
   .plot-row { display:flex; gap:28px; align-items:center; margin-top:8px; }
   .plot-row figure { margin:0; flex:1.35 1 0; min-width:0; }
   .plot-row .spec-table { flex:1 1 0; }
@@ -398,7 +407,8 @@
     .drawing-grid { grid-template-columns: 1fr; }
     .photo-grid-2 { grid-template-columns: 1fr; }
     .rom-grid { grid-template-columns: repeat(2, 1fr); }
-    .fit-row, .plot-row { flex-direction:column; }
+    .fit-row, .plot-row, .hero-split { flex-direction:column; }
+    .hero-split figure { flex:none; width:100%; }
     .fit-row figure, .plot-row figure, .plot-row .spec-table { flex:none; width:100%; }
   }
 </style>
@@ -546,16 +556,26 @@
   <h2>Robotic Camera Arm</h2>
   <div class="meta">Team Lead · Team of 4 · Sept – Dec 2025 · SolidWorks, MATLAB</div>
 
-  <img class="fit-img" src="camera-arm/img/hero.jpg" alt="SolidWorks render of the crane camera arm on a tripod, showing its six degrees of freedom">
-  <div class="photo-caption" style="margin-top:6px;">Final crane concept on a tripod — hip rotation, boom extension, tilt, and a 3-axis DJI RS 4 Pro gimbal give 6 DOF.</div>
-
-  <div class="doc-links">
-    <a class="primary" href="camera-arm/MIE243-Final-Report.pdf" target="_blank">Final Report (PDF)</a>
-    <a href="camera-arm/drawings/crane-assembly.pdf" target="_blank">Crane Assembly Drawing (PDF)</a>
-    <a href="#camera-arm-drawings">All Engineering Drawings ↓</a>
+  <div class="hero-split">
+    <figure>
+      <img src="camera-arm/img/hero-full.jpg" alt="SolidWorks render of the full crane camera arm on its tripod">
+      <figcaption>Final crane concept: hip rotation, boom extension, tilt, and a 3-axis DJI RS 4 Pro gimbal give 6 DOF.</figcaption>
+    </figure>
+    <div class="hero-split-text">
+      <p>A low-cost, long-reach robotic camera arm for wedding photographers, who shoot 10–12 hour days and can't afford $100K+ industrial rigs. The team compared three radically different concepts, selected the crane with a weighted decision matrix, and developed it into a fully modeled and costed design: a 1.2 m telescoping boom on a tripod, for $4,696.75 against an $8,000 cap.</p>
+      <div class="key-stats">
+        <div><span class="k">1.2 m</span><span class="l">Reach</span></div>
+        <div><span class="k">6 DOF</span><span class="l">Hip, boom, tilt + gimbal</span></div>
+        <div><span class="k">45.9 kg</span><span class="l">Total assembly mass</span></div>
+        <div><span class="k">$4,697</span><span class="l">Cost vs. $8,000 cap</span></div>
+      </div>
+      <div class="doc-links" style="margin-bottom:0;">
+        <a class="primary" href="camera-arm/MIE243-Final-Report.pdf" target="_blank">Final Report (PDF)</a>
+        <a href="camera-arm/drawings/crane-assembly.pdf" target="_blank">Crane Assembly Drawing (PDF)</a>
+        <a href="#camera-arm-drawings">All Engineering Drawings ↓</a>
+      </div>
+    </div>
   </div>
-
-  <p style="font-size:13.5px; color:var(--ink-soft); margin-bottom:6px;">A low-cost, long-reach robotic camera arm for wedding photographers, who shoot 10–12 hour days and can't afford $100K+ industrial rigs. The team compared three radically different concepts, selected the crane with a weighted decision matrix, and developed it into a fully modeled and costed design: a 1.2 m telescoping boom on a tripod, for $4,696.75 against an $8,000 cap.</p>
 
   <div class="block-label">Design Requirements</div>
   <div class="context-line">Designed for wedding photographers as a low-cost alternative to $100K+ industrial camera arms. The closest comparable, the EVO, costs $10,000 with 0.85 m reach and 5 kg payload.</div>
