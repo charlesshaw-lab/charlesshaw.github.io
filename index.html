@@ -362,6 +362,14 @@
   .fit-row img { width:100%; height:auto; display:block; border:1px solid var(--line); background:#fff; }
   .fit-row figcaption { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-soft); margin-top:6px; }
   .fit-img { width:100%; height:auto; display:block; border:1px solid var(--line); background:#fff; }
+  .iter-fit .iter-num { font-family:'Space Grotesk',sans-serif; font-size:20px; font-weight:700; color:var(--line); margin-top:8px; }
+  .iter-fit .iter-note { font-size:12px; color:var(--ink-soft); margin-top:4px; }
+  .iter-fit figure.final img { border-color:var(--accent); }
+  .iter-fit figure.final .iter-num { color:var(--accent); }
+  .drawing-feature { margin:8px 0 16px; }
+  .drawing-feature img { width:100%; height:auto; display:block; border:1px solid var(--line); background:#fff; }
+  .drawing-feature figcaption { font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-soft); margin-top:6px; }
+  .drawing-feature figcaption a { color:var(--accent); }
   .plot-row { display:flex; gap:28px; align-items:center; margin-top:8px; }
   .plot-row figure { margin:0; flex:1.35 1 0; min-width:0; }
   .plot-row .spec-table { flex:1 1 0; }
@@ -538,7 +546,7 @@
   <h2>Robotic Camera Arm</h2>
   <div class="meta">Team Lead · Team of 4 · Sept – Dec 2025 · SolidWorks, MATLAB</div>
 
-  <img class="hero-img" src="camera-arm/img/hero.jpg" alt="SolidWorks render of the crane camera arm on a tripod, showing its six degrees of freedom">
+  <img class="fit-img" src="camera-arm/img/hero.jpg" alt="SolidWorks render of the crane camera arm on a tripod, showing its six degrees of freedom">
   <div class="photo-caption" style="margin-top:6px;">Final crane concept on a tripod — hip rotation, boom extension, tilt, and a 3-axis DJI RS 4 Pro gimbal give 6 DOF.</div>
 
   <div class="doc-links">
@@ -564,22 +572,22 @@
 
   <div class="block-label">Design & Iteration</div>
   <p style="font-size:13.5px; color:var(--ink-soft); margin-bottom:14px;">Three concepts were developed in parallel to cover the design space, each iterated against the spec list before comparison.</p>
-  <div class="iter-grid">
-    <div class="iter-cell">
-      <img class="iter-photo" src="camera-arm/img/1c.jpg" alt="Wrist-Elbow-Shoulder concept 1C">
+  <div class="fit-row iter-fit">
+    <figure style="--ar:0.857">
+      <img src="camera-arm/img/1c.jpg" alt="Wrist-Elbow-Shoulder concept 1C">
       <div class="iter-num">01</div>
       <div class="iter-note">Wrist-Elbow-Shoulder — iterated 1A→1C, adding a DOF each round and designing a stepper/bearing joint transmission, but never reaching 6 DOF</div>
-    </div>
-    <div class="iter-cell">
-      <img class="iter-photo" src="camera-arm/img/3b.jpg" alt="Exoskeleton concept 3B">
+    </figure>
+    <figure style="--ar:1.472">
+      <img src="camera-arm/img/3b.jpg" alt="Exoskeleton concept 3B">
       <div class="iter-num">02</div>
       <div class="iter-note">Exoskeleton — the first draft's suspended-wire system needed 8 motors; 3B swapped it for a column on 3D-printer-style tracks</div>
-    </div>
-    <div class="iter-cell final">
-      <img class="iter-photo" src="camera-arm/img/2a.jpg" alt="Crane concept 2A first draft">
+    </figure>
+    <figure style="--ar:0.983" class="final">
+      <img src="camera-arm/img/2a.jpg" alt="Crane concept 2A first draft">
       <div class="iter-num">03</div>
       <div class="iter-note">Crane (selected) — 2A reworked into 2B: prismatic extension, only 3 motors vs. 5, and a tripod base that unscrews to pack flat</div>
-    </div>
+    </figure>
   </div>
 
   <div class="block-label">Concept Selection</div>
@@ -610,8 +618,8 @@
 
   <div class="block-label" id="camera-arm-drawings">Engineering Drawings</div>
   <div class="context-line">Dimensioned SolidWorks drawings with bills of materials for each subassembly. Click a drawing for the full-size PDF.</div>
+  <figure class="drawing-feature"><a href="camera-arm/drawings/crane-assembly.pdf" target="_blank"><img src="camera-arm/drawings/crane-assembly.jpg" alt="Crane assembly drawing" loading="lazy"></a><figcaption>Crane assembly — <a href="camera-arm/drawings/crane-assembly.pdf" target="_blank">PDF</a></figcaption></figure>
   <div class="drawing-grid">
-    <figure><a href="camera-arm/drawings/crane-assembly.pdf" target="_blank"><img src="camera-arm/drawings/crane-assembly.jpg" alt="Crane assembly drawing" loading="lazy"></a><figcaption>Crane assembly — <a href="camera-arm/drawings/crane-assembly.pdf" target="_blank">PDF</a></figcaption></figure>
     <figure><a href="camera-arm/drawings/shoulder.pdf" target="_blank"><img src="camera-arm/drawings/shoulder.jpg" alt="Shoulder subassembly drawing" loading="lazy"></a><figcaption>Shoulder subassembly — <a href="camera-arm/drawings/shoulder.pdf" target="_blank">PDF</a></figcaption></figure>
     <figure><a href="camera-arm/drawings/hip.pdf" target="_blank"><img src="camera-arm/drawings/hip.jpg" alt="Hip subassembly drawing" loading="lazy"></a><figcaption>Hip subassembly — <a href="camera-arm/drawings/hip.pdf" target="_blank">PDF</a></figcaption></figure>
     <figure><a href="camera-arm/drawings/lower-hip.pdf" target="_blank"><img src="camera-arm/drawings/lower-hip.jpg" alt="Lower hip subassembly drawing" loading="lazy"></a><figcaption>Lower hip (rotation) subassembly — <a href="camera-arm/drawings/lower-hip.pdf" target="_blank">PDF</a></figcaption></figure>
